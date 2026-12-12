@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Commercial Central Rooftop / AHU Cabinet -->
+  <rect x="18" y="36" width="96" height="62" rx="5" fill="currentColor" fill-opacity="0.08" />
+  <!-- Dual Condenser Grilles -->
+  <circle cx="44" cy="67" r="16" fill="currentColor" fill-opacity="0.05" />
+  <circle cx="44" cy="67" r="3" fill="currentColor" />
+  <path d="M44 53 L47 64 M58 67 L47 70 M44 81 L41 70 M30 67 L41 64" stroke-opacity="0.7" />
+  <circle cx="84" cy="67" r="16" fill="currentColor" fill-opacity="0.05" />
+  <circle cx="84" cy="67" r="3" fill="currentColor" />
+  <path d="M84 53 L87 64 M98 67 L87 70 M84 81 L81 70 M70 67 L81 64" stroke-opacity="0.7" />
+  <!-- Supply Ductwork -->
+  <path d="M114 48 H142 V84 H114" fill="currentColor" fill-opacity="0.08" />
+  <path d="M126 48 V22 H146" />
+  <line x1="120" y1="60" x2="136" y2="60" stroke-opacity="0.5" />
+  <line x1="120" y1="72" x2="136" y2="72" stroke-opacity="0.5" />
+  <!-- Base Rails -->
+  <line x1="14" y1="102" x2="118" y2="102" />
+</svg>

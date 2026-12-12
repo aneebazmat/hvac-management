@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Concealed Ceiling FCU -->
+  <rect x="16" y="22" width="66" height="28" rx="4" fill="currentColor" fill-opacity="0.08" />
+  <line x1="22" y1="30" x2="42" y2="30" stroke-opacity="0.6" />
+  <line x1="22" y1="36" x2="42" y2="36" stroke-opacity="0.6" />
+  <line x1="22" y1="42" x2="42" y2="42" stroke-opacity="0.6" />
+  <!-- Supply Duct & Diffuser -->
+  <path d="M82 28 H134 V44 H82" fill="currentColor" fill-opacity="0.05" />
+  <path d="M108 44 V56 M128 44 V56" />
+  <line x1="102" y1="58" x2="134" y2="58" stroke-width="2.5" />
+  <!-- Refrigerant Line to Outdoor Unit -->
+  <path d="M48 50 V84 H84" stroke-opacity="0.65" stroke-dasharray="3 3" />
+  <!-- Outdoor Unit -->
+  <rect x="86" y="64" width="54" height="42" rx="4" fill="currentColor" fill-opacity="0.08" />
+  <circle cx="108" cy="85" r="12" fill="currentColor" fill-opacity="0.05" />
+  <circle cx="108" cy="85" r="2.5" fill="currentColor" />
+  <line x1="128" y1="74" x2="133" y2="74" />
+  <line x1="128" y1="80" x2="133" y2="80" />
+</svg>

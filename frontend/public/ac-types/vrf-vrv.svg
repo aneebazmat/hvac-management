@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Tall Multi-Fan VRF / VRV Outdoor Module -->
+  <rect x="26" y="16" width="62" height="88" rx="5" fill="currentColor" fill-opacity="0.08" />
+  <!-- Upper Fan -->
+  <circle cx="57" cy="40" r="15" fill="currentColor" fill-opacity="0.05" />
+  <circle cx="57" cy="40" r="2.5" fill="currentColor" />
+  <path d="M57 27 L60 37 M70 40 L60 43 M57 53 L54 43 M44 40 L54 37" stroke-opacity="0.7" />
+  <!-- Lower Fan -->
+  <circle cx="57" cy="78" r="15" fill="currentColor" fill-opacity="0.05" />
+  <circle cx="57" cy="78" r="2.5" fill="currentColor" />
+  <path d="M57 65 L60 75 M70 78 L60 81 M57 91 L54 81 M44 78 L54 75" stroke-opacity="0.7" />
+  <!-- Multi-Zone Distribution Manifold -->
+  <path d="M88 46 H108 M108 28 V86 M108 28 H134 M108 57 H134 M108 86 H134" />
+  <rect x="122" y="22" width="18" height="12" rx="2" fill="currentColor" fill-opacity="0.08" />
+  <rect x="122" y="51" width="18" height="12" rx="2" fill="currentColor" fill-opacity="0.08" />
+  <rect x="122" y="80" width="18" height="12" rx="2" fill="currentColor" fill-opacity="0.08" />
+</svg>

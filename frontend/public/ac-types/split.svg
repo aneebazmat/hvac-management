@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Wall-mounted Split Indoor Unit -->
+  <rect x="14" y="18" width="90" height="32" rx="6" fill="currentColor" fill-opacity="0.08" />
+  <line x1="22" y1="40" x2="96" y2="40" />
+  <line x1="22" y1="44" x2="96" y2="44" stroke-opacity="0.55" />
+  <circle cx="92" cy="28" r="2.2" fill="currentColor" />
+  <!-- Airflow lines -->
+  <path d="M36 53 C34 59, 38 63, 36 69" stroke-opacity="0.6" />
+  <path d="M58 53 C56 59, 60 63, 58 69" stroke-opacity="0.6" />
+  <path d="M80 53 C78 59, 82 63, 80 69" stroke-opacity="0.6" />
+  <!-- Outdoor Condenser Unit -->
+  <rect x="96" y="54" width="50" height="48" rx="4" fill="currentColor" fill-opacity="0.08" />
+  <circle cx="117" cy="78" r="14" fill="currentColor" fill-opacity="0.06" />
+  <circle cx="117" cy="78" r="3" fill="currentColor" />
+  <path d="M117 66 L120 75 M129 78 L120 81 M117 90 L114 81 M105 78 L114 75" stroke-opacity="0.7" />
+  <line x1="137" y1="64" x2="141" y2="64" />
+  <line x1="137" y1="70" x2="141" y2="70" />
+  <line x1="137" y1="76" x2="141" y2="76" />
+</svg>
