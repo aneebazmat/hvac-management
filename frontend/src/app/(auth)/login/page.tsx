@@ -24,16 +24,38 @@ function sanitizeNextPath(raw: string | null): string {
   return raw;
 }
 
+function LoginTransitionLoader() {
+  return (
+    <main
+      className="flex min-h-screen items-center justify-center bg-background px-4 text-foreground"
+      role="status"
+      aria-live="polite"
+    >
+      <div className="flex flex-col items-center gap-4 text-center">
+        <div
+          className="h-12 w-12 animate-spin rounded-full border-4 border-primary/20 border-t-primary"
+          aria-hidden="true"
+        />
+        <div>
+          <p className="font-semibold">Loading your dashboard</p>
+          <p className="mt-1 text-sm text-muted-foreground">Verifying your session...</p>
+        </div>
+      </div>
+    </main>
+  );
+}
+
 function LoginFormContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const nextPath = sanitizeNextPath(searchParams.get('next'));
   const logoutReason = searchParams.get('reason');
-  const { isAuthenticated, isLoading: authLoading } = useAuth();
+  const { isAuthenticated, isLoading: authLoading, refetch: refetchAuth } = useAuth();
   const loginMutation = useLogin();
   const { data: shop } = useShopProfile();
 
   const [showPassword, setShowPassword] = React.useState(false);
+  const [isTransitioning, setIsTransitioning] = React.useState(false);
 
   React.useEffect(() => {
     if (!authLoading && isAuthenticated) {
@@ -49,12 +71,27 @@ function LoginFormContent() {
   const onSubmit = async (values: LoginFormValues) => {
     try {
       const res = await loginMutation.mutateAsync(values);
+      setIsTransitioning(true);
+
+      const authResult = await refetchAuth();
+      if (!authResult.data) {
+        setIsTransitioning(false);
+        throw new Error(
+          'Login succeeded, but your session could not be verified. Check the API cookie and CORS settings, then try again.',
+        );
+      }
+
       toast.success(`Signed in as ${res.user.firstName} ${res.user.lastName} (${res.user.role})`);
       router.replace(nextPath);
     } catch (err) {
+      setIsTransitioning(false);
       toast.error(err instanceof Error ? err.message : 'Invalid username or password');
     }
   };
+
+  if (isTransitioning || (!authLoading && isAuthenticated)) {
+    return <LoginTransitionLoader />;
+  }
 
   return (
     <div className="flex min-h-screen flex-col justify-between bg-background text-foreground">

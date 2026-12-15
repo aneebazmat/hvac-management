@@ -27,12 +27,8 @@ export function useAuth() {
 }
 
 export function useLogin() {
-  const queryClient = useQueryClient();
   return useMutation<LoginResponse, ApiClientError, LoginFormValues>({
     mutationFn: (values) => apiClient.post<LoginResponse>('/auth/login', values),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: AUTH_QUERY_KEY });
-    },
   });
 }
 
