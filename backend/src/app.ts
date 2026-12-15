@@ -6,6 +6,7 @@ import rateLimit from 'express-rate-limit';
 import { env } from './config/env';
 import { requestIdMiddleware } from './middleware/requestId.middleware';
 import { httpLoggerMiddleware } from './middleware/httpLogger.middleware';
+import { protectCookieAuthenticatedRequests } from './middleware/csrf.middleware';
 import { errorHandler, notFoundHandler } from './middleware/error.middleware';
 import { healthRouter } from './modules/health/health.routes';
 import { authRouter } from './modules/auth/auth.routes';
@@ -73,6 +74,7 @@ export function createApp(): express.Express {
   );
   app.use(express.json({ limit: '8mb' }));
   app.use(cookieParser());
+  app.use(protectCookieAuthenticatedRequests);
 
   app.use('/api/v1/health', healthRouter);
   app.use('/api/v1/auth', authRouter);

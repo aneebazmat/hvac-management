@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
+import { getAuthCookieOptions } from '../config/auth-cookie';
 import { env } from '../config/env';
 import { query } from '../db/pool';
 import { UnauthorizedError } from '../utils/appError';
@@ -46,12 +47,7 @@ export async function authenticate(
     try {
       payload = verifyAuthToken(token);
     } catch {
-      res.clearCookie(env.COOKIE_NAME, {
-        httpOnly: true,
-        sameSite: 'lax',
-        secure: env.NODE_ENV === 'production',
-        path: '/',
-      });
+      res.clearCookie(env.COOKIE_NAME, getAuthCookieOptions(env.NODE_ENV === 'production'));
       throw new UnauthorizedError('Invalid or expired authentication token');
     }
 

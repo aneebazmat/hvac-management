@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
+import { getAuthCookieOptions } from '../../config/auth-cookie';
 import { env } from '../../config/env';
 import { UnauthorizedError } from '../../utils/appError';
 import { sendSuccess } from '../../utils/response';
@@ -30,10 +31,7 @@ export async function loginHandler(
     const expiresAt = new Date(Date.now() + maxAgeMs).toISOString();
 
     res.cookie(env.COOKIE_NAME, result.token, {
-      httpOnly: true,
-      sameSite: 'lax',
-      secure: env.NODE_ENV === 'production',
-      path: '/',
+      ...getAuthCookieOptions(env.NODE_ENV === 'production'),
       maxAge: maxAgeMs,
     });
 
@@ -50,12 +48,7 @@ export async function loginHandler(
 }
 
 export async function logoutHandler(_req: Request, res: Response): Promise<void> {
-  res.clearCookie(env.COOKIE_NAME, {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: env.NODE_ENV === 'production',
-    path: '/',
-  });
+  res.clearCookie(env.COOKIE_NAME, getAuthCookieOptions(env.NODE_ENV === 'production'));
   sendSuccess(res, { loggedOut: true });
 }
 

@@ -7,7 +7,8 @@
 
 ## 1. Authentication
 
-- **Primary (Browser):** `httpOnly` cookie named `hvac_token` (`SameSite=Lax`, `Secure` in production), set on `POST /api/v1/auth/login` and cleared on `POST /api/v1/auth/logout`.
+- **Primary (Browser):** `httpOnly` cookie named `hvac_token` (`SameSite=Lax` in development; `SameSite=None; Secure` in production for cross-site frontend/API hosting), set on `POST /api/v1/auth/login` and cleared on `POST /api/v1/auth/logout`.
+- **Cross-site deployment:** Set `CORS_ORIGIN` to the exact frontend origin (no trailing slash) and `NEXT_PUBLIC_API_URL` to the backend API URL. Cookie-authenticated write requests are also checked against the configured frontend origin. Some browsers block third-party cookies; same-site custom domains are more reliable.
 - **Secondary (API Testing / CLI):** `Authorization: Bearer <jwt_token>` header.
 - **Eligibility:** Only active employees (`Employee.IsActive = 1`, `Role.IsActive = 1`, `Employee.Type = 'Login'`) with a `LoginEmployee` record can authenticate.
 

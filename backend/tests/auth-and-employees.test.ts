@@ -120,6 +120,26 @@ describe('M1 Auth Service & Employees API', () => {
     expect(res.headers['set-cookie']?.[0]).toMatch(/hvac_token=;/);
   });
 
+  it('rejects untrusted origins on cookie-authenticated state-changing requests', async () => {
+    const res = await request(app)
+      .post('/api/v1/auth/logout')
+      .set('Cookie', `${env.COOKIE_NAME}=session-token`)
+      .set('Origin', 'https://attacker.example');
+
+    expect(res.status).toBe(403);
+    expect(res.body.error.code).toBe('FORBIDDEN');
+  });
+
+  it('allows trusted-origin cookie-authenticated logout', async () => {
+    const res = await request(app)
+      .post('/api/v1/auth/logout')
+      .set('Cookie', `${env.COOKIE_NAME}=session-token`)
+      .set('Origin', 'http://localhost:3000');
+
+    expect(res.status).toBe(200);
+    expect(res.body.data.loggedOut).toBe(true);
+  });
+
   it('rejects NonLogin employees at /auth/login', async () => {
     const hash = await bcrypt.hash('Secret123!', 10);
     vi.mocked(dbPool.query).mockResolvedValueOnce(
